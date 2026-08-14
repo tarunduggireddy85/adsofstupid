@@ -42,7 +42,11 @@ export async function generateMetadata({
     : undefined;
 
   return {
-    title,
+    // `absolute` opts out of the root layout's "%s | Ads of Stupid" template.
+    // The 16-char brand suffix pushes post titles past Google's ~60-char display
+    // limit and buys nothing — nobody searches the brand yet. Keep the pixels
+    // for keywords instead.
+    title: { absolute: title },
     description,
     keywords,
     alternates: { canonical: url },
