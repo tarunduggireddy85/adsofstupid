@@ -72,6 +72,8 @@ export default async function BlogIndexPage() {
                 <BlogImage
                   src={featured.featuredImage}
                   alt={featured.title}
+                  priority
+                  sizes="(max-width: 920px) 100vw, 888px"
                   className="transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#5c43fd] text-white text-[0.74rem] font-bold tracking-wide leading-none">

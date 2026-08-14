@@ -62,6 +62,8 @@ export async function PUT(
       id: existingBlog.id,
       createdAt: existingBlog.createdAt,
       publishDate: body.publishDate || existingBlog.publishDate || new Date().toISOString().split("T")[0],
+      // Stamped after the spread so a client payload can never backdate it.
+      updatedAt: new Date().toISOString(),
     };
 
     await updateBlog(id, updatedBlog);

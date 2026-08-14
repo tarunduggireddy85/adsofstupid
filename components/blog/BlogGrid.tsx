@@ -66,6 +66,7 @@ export function BlogGrid({ posts }: { posts: BlogCard[] }) {
                 <BlogImage
                   src={post.featuredImage}
                   alt={post.title}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 350px"
                   className="transition-transform duration-500 group-hover:scale-105"
                 />
                 <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[#5c43fd] text-[0.72rem] font-bold tracking-wide leading-none">

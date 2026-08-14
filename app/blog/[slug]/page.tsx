@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { readBlogs } from "@/lib/db";
 import { isAdminSession } from "@/lib/adminAuth";
 import { formatBlogDate, readTime } from "@/lib/blog";
+import { relatedPosts, serviceForPost } from "@/lib/relatedContent";
 import { SiteHeader } from "@/components/SiteHeader";
 import { StrategyPopup } from "@/components/StrategyPopup";
 import { BlogFooter } from "@/components/blog/BlogFooter";
@@ -78,7 +79,10 @@ export default async function BlogPostPage({
     currentIndex >= 0 && currentIndex < publishedBlogs.length - 1
       ? publishedBlogs[currentIndex + 1]
       : null;
-  const otherPosts = publishedBlogs.filter((p) => p.slug !== slug).slice(0, 3);
+  // Topically related (shared tags / category), not just whichever three are newest.
+  const otherPosts = relatedPosts(post, publishedBlogs, 3);
+  // The service pillar this post feeds, so the article links up to a money page.
+  const service = serviceForPost(post);
 
   const tags = post.tags && post.tags.length ? post.tags : [post.category];
   const formattedPublishDate = formatBlogDate(post.publishDate || post.createdAt);
@@ -100,7 +104,7 @@ export default async function BlogPostPage({
     url: postUrl,
     mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
     datePublished: new Date(post.publishDate || post.createdAt).toISOString(),
-    dateModified: new Date(post.publishDate || post.createdAt).toISOString(),
+    dateModified: new Date(post.updatedAt || post.publishDate || post.createdAt).toISOString(),
     author: {
       "@type": "Person",
       name: post.author || "Tharun Duggireddy",
@@ -190,8 +194,13 @@ export default async function BlogPostPage({
 
         {/* featured image */}
         <div className="max-w-[860px] mx-auto px-4 -mt-2">
-          <div className="aspect-[16/9] w-full overflow-hidden rounded-[1.8rem] border border-zinc-200/80 bg-zinc-100 shadow-[0_18px_44px_rgba(30,30,60,0.08)]">
-            <BlogImage src={post.featuredImage} alt={post.title} />
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[1.8rem] border border-zinc-200/80 bg-zinc-100 shadow-[0_18px_44px_rgba(30,30,60,0.08)]">
+            <BlogImage
+              src={post.featuredImage}
+              alt={post.title}
+              priority
+              sizes="(max-width: 860px) 100vw, 828px"
+            />
           </div>
         </div>
 
@@ -232,21 +241,39 @@ export default async function BlogPostPage({
             ) : <div className="flex-1" />}
           </div>
 
-          {/* CTA */}
+          {/* CTA — service-aware. Every post links up to the one service page its
+              category feeds, with descriptive anchor text, so the cluster passes
+              authority to a money page instead of dead-ending on the blog.
+              Copy comes from lib/services.ts, so it never drifts from the
+              service page it points at. */}
           <div className="p-8 rounded-[2rem] bg-gradient-to-br from-[#f4f0ff] to-[#ede8ff] border border-[#5c43fd]/10 shadow-[0_12px_32px_rgba(92,67,253,0.06)] mt-10 flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="flex-1">
               <p className="text-[#5c43fd] text-[0.82rem] uppercase font-bold tracking-wider m-0">Need this applied to your brand?</p>
-              <h2 className="m-0 text-[1.45rem] font-semibold text-zinc-950 mt-2">Turn the article into a growth plan.</h2>
+              <h2 className="m-0 text-[1.45rem] font-semibold text-zinc-950 mt-2">
+                {service ? service.ctaHeading : "Turn the article into a growth plan."}
+              </h2>
               <p className="text-zinc-500 text-[0.98rem] leading-[1.7] mt-3 mb-0">
-                If your D2C store is facing the same issues, book a strategy call. We will diagnose the funnel, the offer, and the acquisition system.
+                {service
+                  ? service.ctaSub
+                  : "If your D2C store is facing the same issues, book a strategy call. We'll diagnose the funnel, the offer, and the acquisition system."}
               </p>
             </div>
-            <Link
-              href="/#contact"
-              className="inline-flex items-center justify-center min-h-[3rem] px-7 rounded-full text-[0.95rem] font-semibold bg-[#5c43fd] text-white hover:bg-[#4a32e5] transition-all duration-200 no-underline shadow-[0_4px_16px_rgba(92,67,253,0.2)] whitespace-nowrap"
-            >
-              Book a free strategy call
-            </Link>
+            <div className="flex shrink-0 flex-col items-stretch gap-3 md:items-end">
+              <Link
+                href="/#contact"
+                className="inline-flex items-center justify-center min-h-[3rem] px-7 rounded-full text-[0.95rem] font-semibold bg-[#5c43fd] text-white hover:bg-[#4a32e5] transition-all duration-200 no-underline shadow-[0_4px_16px_rgba(92,67,253,0.2)] whitespace-nowrap"
+              >
+                Book a free strategy call
+              </Link>
+              {service && (
+                <Link
+                  href={`/services/${service.slug}`}
+                  className="text-center md:text-right text-[#5c43fd] font-semibold text-[0.88rem] no-underline hover:text-[#4a32e5] transition-colors whitespace-nowrap"
+                >
+                  More on {service.navLabel.toLowerCase()} <span aria-hidden>→</span>
+                </Link>
+              )}
+            </div>
           </div>
         </div>
 
@@ -276,6 +303,7 @@ export default async function BlogPostPage({
                       <BlogImage
                         src={entry.featuredImage}
                         alt={entry.title}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 350px"
                         className="transition-transform duration-500 group-hover:scale-105"
                       />
                       <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[#5c43fd] text-[0.72rem] font-bold tracking-wide leading-none">

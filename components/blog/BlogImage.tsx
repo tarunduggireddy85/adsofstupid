@@ -1,16 +1,64 @@
+import Image from "next/image";
+
+/*
+ * Hostname next/image is allowed to optimise. Mirrors `images.remotePatterns`
+ * in next.config.ts — set NEXT_PUBLIC_IMAGE_HOST to your image CDN's hostname
+ * (e.g. res.cloudinary.com). Local /public paths are always optimised.
+ *
+ * Anything from an unconfigured host falls back to a plain <img>. next/image
+ * throws on a remote src that isn't in remotePatterns, and featuredImage is a
+ * free-text CMS field — without this fallback, one pasted URL would take the
+ * article page down.
+ */
+const IMAGE_HOST = process.env.NEXT_PUBLIC_IMAGE_HOST?.trim();
+
+function isOptimisable(src: string) {
+  if (src.startsWith("/")) return true; // asset in /public
+  if (!IMAGE_HOST) return false;
+  try {
+    return new URL(src).hostname === IMAGE_HOST;
+  } catch {
+    return false; // not a parseable absolute URL
+  }
+}
+
 export function BlogImage({
   src,
   alt,
-  className = ""
+  className = "",
+  priority = false,
+  sizes = "100vw"
 }: {
   src?: string;
   alt: string;
   className?: string;
+  /* Set this on the LCP image only — the article hero and the featured card on
+     /blog. Those are above the fold, so lazy-loading them delays the fetch until
+     after layout and directly inflates LCP. Everything else stays lazy. */
+  priority?: boolean;
+  /* Rendered width at each breakpoint, so the browser picks the right srcset
+     entry instead of downloading a desktop-sized file onto a phone. Pass the
+     container's real width — the default assumes full-bleed. */
+  sizes?: string;
 }) {
   if (src) {
+    // Every call site wraps this in a positioned, aspect-ratio'd container,
+    // which is what `fill` needs.
+    const cls = `w-full h-full object-cover ${className}`;
+
+    if (isOptimisable(src)) {
+      return <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={cls} />;
+    }
+
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={src} alt={alt} loading="lazy" className={`w-full h-full object-cover ${className}`} />
+      <img
+        src={src}
+        alt={alt}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : undefined}
+        className={cls}
+      />
     );
   }
 

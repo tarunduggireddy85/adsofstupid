@@ -91,8 +91,12 @@ export function BlogPreviewModal({
 
           {/* featured image */}
           <div className="max-w-[860px] mx-auto px-4 -mt-2">
-            <div className="aspect-[16/9] w-full overflow-hidden rounded-[1.8rem] border border-zinc-200/80 bg-zinc-100 shadow-[0_18px_44px_rgba(30,30,60,0.08)]">
-              <BlogImage src={values.featuredImage} alt={values.title || "Featured image"} />
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[1.8rem] border border-zinc-200/80 bg-zinc-100 shadow-[0_18px_44px_rgba(30,30,60,0.08)]">
+              <BlogImage
+                src={values.featuredImage}
+                alt={values.title || "Featured image"}
+                sizes="(max-width: 860px) 100vw, 828px"
+              />
             </div>
           </div>
 
