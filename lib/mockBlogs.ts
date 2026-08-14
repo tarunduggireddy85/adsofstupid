@@ -13,6 +13,11 @@ export type BlogPost = {
   status: BlogStatus;
   createdAt: string;
   publishDate: string;
+  /* Server-stamped on every edit. Feeds `dateModified` in the BlogPosting
+     schema, so a post you improve reads as freshly updated instead of frozen at
+     its original publish date. Optional: posts written before this existed fall
+     back to publishDate. */
+  updatedAt?: string;
   seoTitle: string;
   seoDescription: string;
   seoKeywords: string;
@@ -38,37 +43,37 @@ They run ads for two months, get mediocre results, and conclude that "ads don't 
 
 The platform wasn't the problem. The logic was.
 
-The Google Ads vs Meta Ads debate is one of the most common questions we get from Indian business owners — and most of them are starting with the wrong one. They solve different problems at different stages of the customer journey. But here's what almost nobody tells you — the smartest brands don't choose between them. They use both, in a specific order, with a pixel strategy that makes each platform's data work for the other.
+The Google Ads vs Meta Ads debate is one of the most common questions we get from Indian business owners. Most of them start with the wrong one. They solve different problems at different stages of the customer journey. The smartest brands don't choose between them. They use both, in a specific order, with a pixel strategy that makes each platform's data work for the other.
 
 This is how serious brands run it. And it starts before you spend a single rupee on ads.
 
 ## Before anything else: install both pixels on your website today
 
-This is the step most businesses skip — and it's the one that costs them the most money later.
+This is the step most businesses skip. It's also the one that costs them the most money later.
 
 Both Google and Meta have tracking pixels. Think of them as silent counters sitting on your website, recording every visitor who lands on your pages. They don't run ads. They don't cost anything. They just collect data.
 
-The Meta Pixel is a small piece of code you place on your website. It records behaviour — visits, adds to cart, purchases — and ties it to a real Facebook/Instagram user profile. That person is now in your Custom Audience.
+The Meta Pixel is a small piece of code you place on your website. It records behaviour (visits, adds to cart, purchases) and ties it to a real Facebook/Instagram user profile. That person is now in your Custom Audience.
 
-The Google Tag does something similar — it tracks visits and feeds data back to your Google Ads account, so Google knows which clicks turned into customers.
+The Google Tag does something similar: it tracks visits and feeds data back to your Google Ads account, so Google knows which clicks turned into customers.
 
 Here's why this matters right now, before you've spent anything: pixels need time to collect data before they become useful. Meta needs a minimum of 500–1,000 website visitors in a Custom Audience before it can start retargeting effectively. Every day you run traffic without a pixel installed is a day of data you can never get back.
 
 **How to install them (takes about 20 minutes total):**
 
-Meta Pixel: go to Meta Business Suite → Events Manager → Connect Data Sources → Web. If you're on Wix, paste your Pixel ID directly into Wix's Marketing Integrations — no code needed. For Shopify, use the native Meta Sales Channel integration.
+Meta Pixel: go to Meta Business Suite → Events Manager → Connect Data Sources → Web. If you're on Wix, paste your Pixel ID directly into Wix's Marketing Integrations. No code needed. For Shopify, use the native Meta Sales Channel integration.
 
 Google Tag: go to Google Ads → Tools → Conversions → create a conversion action. Wix and Shopify both have native Google Ads integrations that handle this without touching code.
 
-If you plan to run serious campaigns, set up Google Tag Manager (GTM) first and manage both pixels as containers inside it. This is the cleanest setup — one place to control everything.
+If you plan to run serious campaigns, set up Google Tag Manager (GTM) first and manage both pixels as containers inside it. This is the cleanest setup: one place to control everything.
 
 Once both are installed, you're ready to run the cross-platform funnel the big brands use.
 
 ## The core difference: intent vs interest
 
-Google Ads works on intent. Someone types "performance marketing agency in Pune" into Google — they already know they need help. Your ad meets them mid-decision. You're not creating demand; you're capturing it.
+Google Ads works on intent. Someone types "performance marketing agency in Pune" into Google. They already know they need help. Your ad meets them mid-decision. You're not creating demand; you're capturing it.
 
-Meta Ads work on interest. Nobody opens Instagram looking to hire a marketing agency. But they scroll past the right creative, they click through, they land on your site — and now the Meta Pixel has them tagged.
+Meta Ads work on interest. Nobody opens Instagram looking to hire a marketing agency. But they scroll past the right creative, they click through, they land on your site. Now the Meta Pixel has them tagged.
 
 These platforms aren't competitors. They're two stages of the same funnel.
 
@@ -96,7 +101,7 @@ Look at that retargeting CPL column. This is the number most people never see be
 Match the platform to how your customers actually find you:
 
 - Local service business (salon, clinic, coaching) → Start with Google Ads. People search when they need you. Capture that intent.
-- E-commerce (fashion, beauty, home goods) → Start with Meta Ads. Visual product, impulse buy — Instagram is a shopping platform.
+- E-commerce (fashion, beauty, home goods) → Start with Meta Ads. Visual product, impulse buy. Instagram is a shopping platform.
 - D2C brand, new product → Start with Meta Ads. Nobody's searching for you yet. Build awareness first.
 - B2B / high-ticket service → Start with Google Ads. Long decision cycle. Buyers research on Google, not Instagram.
 - Restaurant or food delivery → Start with Meta Ads. Location-based, visual, impulse-driven.
@@ -104,7 +109,7 @@ Match the platform to how your customers actually find you:
 - EdTech / online course → Start with Meta Ads. Aspiration sells courses. Retarget warm leads with Google.
 - Event or launch → Start with Meta Ads. Speed and reach matter more than intent for time-sensitive offers.
 
-One rule that cuts through most of the confusion: if people are already searching for what you sell, start with Google. If they're not, start with Meta to build awareness — and let the pixel collect those visitors for later.
+One rule that cuts through most of the confusion: if people are already searching for what you sell, start with Google. If they're not, start with Meta to build awareness, and let the pixel collect those visitors for later.
 
 ## The cross-platform pixel funnel: how serious brands actually run this
 
@@ -130,7 +135,7 @@ Now you turn on Meta Ads — but only to Website Visitors. Your ad might say: "S
 
 Google keeps driving new intent-based visitors → Meta Pixel keeps tagging them → Meta retargeting keeps converting the warm ones.
 
-By month 3, your retargeting audience is large enough to build Lookalike Audiences on Meta — people who share traits with your website visitors — and your cold Meta campaigns now have far better targeting data than any interest-based guess could give you.
+By month 3, your retargeting audience is large enough to build Lookalike Audiences on Meta — people who share traits with your website visitors. Your cold Meta campaigns now have far better targeting data than any interest-based guess could give you.
 
 ## The math: what ₹15,000/month actually gets you
 
@@ -160,7 +165,7 @@ Every ad needs a dedicated landing page that matches the exact promise of the ad
 
 This is the biggest reason Indian businesses conclude that ads don't work. Not the platform. Not the budget. Not even the creative. The landing page is where campaigns go to die.
 
-## The stupidly simple version
+## The short version
 
 Install the Meta Pixel and Google Tag today — before your first ad.
 
@@ -188,7 +193,7 @@ For most non-competitive niches, ₹15–₹40 per click is reasonable. Finance,
 
 ### Is Meta Ads cheaper than Google Ads in India?
 
-Cold Meta clicks: ₹3–₹12. Retargeted Meta leads: ₹40–₹90 CPL. Google Search: ₹20–₹40 avg CPC with higher intent. The raw click cost on Meta is lower. The cost per actual customer depends entirely on your funnel quality — and whether you've installed the pixel.
+Cold Meta clicks: ₹3–₹12. Retargeted Meta leads: ₹40–₹90 CPL. Google Search: ₹20–₹40 avg CPC with higher intent. The raw click cost on Meta is lower. The cost per actual customer depends entirely on your funnel quality, and whether you've installed the pixel.
 
 ### How much should I spend to start?
 
@@ -208,7 +213,7 @@ Setting up the pixels correctly, structuring the cross-platform funnel, and maki
 
 We do it in the first week.
 
-If something here clicked, book a call. We will look at your funnel — from pixel setup to the first retargeting win — and tell you exactly what we would do.`,
+Three months of trial and error, or one week. If you'd rather skip the three months, book a call and we'll walk your funnel from pixel setup to the first retargeting win.`,
     featuredImage: "/blog/google-ads-vs-meta-ads-india.webp",
     category: "Performance Marketing",
     tags: ["Google Ads", "Meta Ads", "Pixel Strategy"],
@@ -231,7 +236,7 @@ If something here clicked, book a call. We will look at your funnel — from pix
 
 The market was ready. You were just talking to it wrong.
 
-**Here is the startup marketing mistake nobody talks about:** spending money on brand before you've earned the right to have one. You are not Tata. You are not Zepto. You don't get to build brand affinity before you build demand. That order matters more than your entire marketing calendar.
+**The startup marketing mistake nobody talks about:** spending money on brand before you've earned the right to have one. You're not Tata. You're not Zepto. You don't get to build brand affinity before you build demand. That order matters more than your entire marketing calendar.
 
 If you are a startup with less than ₹50L in monthly revenue, this post is for you. Read it before you renew that branding agency retainer.
 
@@ -241,15 +246,15 @@ Most startup founders hear "marketing" and immediately think visibility. Get the
 
 So they do. They spend. They post. They run beautiful ads that look like something a D2C brand worth ₹500 crore would run. And then they sit back and wait for customers who never come.
 
-This is the brand-before-demand trap. And it is stupidly common. According to research, 50% of marketing budgets are wasted on ineffective strategies — and for startups, a massive chunk of that waste lives right here: building recognition for a product nobody is actively looking for yet.
+This is the brand-before-demand trap. And it is stupidly common. According to research, 50% of marketing budgets are wasted on ineffective strategies. For startups, a massive chunk of that waste lives right here: building recognition for a product nobody is actively looking for yet.
 
 Brand awareness is a long game. It pays off in year three, maybe year five. It's how Apple stays Apple. But you are not Apple. You have a runway. You have investors. You have a team watching the numbers every Monday morning.
 
 You don't have time for a long game. You need customers this quarter.
 
-## The Reality
+## The reality
 
-Here is the thing nobody explains clearly: **brand awareness and demand generation are not the same thing.** Not even close.
+Nobody explains this clearly: **brand awareness and demand generation are not the same thing.** Not even close.
 
 Brand awareness says: _"We exist. Isn't that nice?"_ Demand generation says: _"You have a problem. We fix it. Here's how to get started."_
 
@@ -257,17 +262,17 @@ One builds familiarity. The other builds revenue.
 
 When you run a brand awareness campaign with a ₹2 lakh budget, you get impressions. Maybe some reach. Possibly some "great content!" comments from people who will never buy from you. When you run a demand generation campaign with the same ₹2 lakh, you get clicks from people actively looking for what you sell, retargeting windows on warm audiences, and actual conversion data you can optimize against.
 
-It is like trying to fill a bucket by spraying a garden hose in the air versus pointing it directly at the bucket. Same water. Wildly different results.
+It's like trying to fill a bucket by spraying a garden hose in the air versus pointing it directly at the bucket. Same water. Wildly different results.
 
 ## The fix for startups
 
-Here's the stupidly simple framework for early-stage startups:
+Here's the framework for early-stage startups:
 
-**Spend 80% of your budget on demand.** Target people who are already searching for your solution. Google Search ads, intent-based Meta campaigns, SEO for bottom-of-funnel keywords — the stuff with a direct line to purchase. This is performance marketing, and for startups, it should be your entire world right now.
+**Spend 80% of your budget on demand.** Target people who are already searching for your solution. Google Search ads, intent-based Meta campaigns, SEO for bottom-of-funnel keywords: the stuff with a direct line to purchase. This is performance marketing, and for startups, it should be your entire world right now.
 
-**Spend 20% on brand.** Not zero — but 20. Use it on retargeting warm audiences, email nurture sequences, and organic content that answers specific questions your buyers are already Googling.
+**Spend 20% on brand.** Not zero. Twenty. Use it on retargeting warm audiences, email nurture sequences, and organic content that answers specific questions your buyers are already Googling.
 
-Your brand will grow as a byproduct of your demand engine working. Every customer who buys, every review they leave, every referral they send — that is brand equity. You don't manufacture brand. You earn it through customers.
+Your brand will grow as a byproduct of your demand engine working. Every customer who buys, every review they leave, every referral they send — that's brand equity. You don't manufacture brand. You earn it through customers.
 
 **Stop measuring marketing success in reach and impressions.** Measure it in cost per lead, cost per acquisition, and revenue attributed. If your marketing team is celebrating a reel that got 50,000 views but can't tell you how many sales it drove, that's not a win. That's a vanity number with a monthly retainer attached to it.
 
@@ -285,7 +290,7 @@ The startups that survive don't out-brand the competition. They out-convert them
 
 Most early-stage founders don't fail because they had a bad product. They fail because they marketed it to people who were never going to buy it, using money they couldn't afford to waste.
 
-If any of this sounds familiar, you are not alone — and you are not too far gone. We help startups build marketing that actually fills pipeline — without burning budget on awareness campaigns that won't pay off for three years.`,
+None of this is terminal. It's just the wrong order, and the order is fixable. Build demand first, and the brand you wanted turns up on its own.`,
     featuredImage: "/blog/startup-brand-awareness-mistake.webp",
     category: "Performance Marketing",
     tags: ["Demand Generation", "Startups", "Brand"],
@@ -304,7 +309,7 @@ If any of this sounds familiar, you are not alone — and you are not too far go
     slug: "marketing-resolutions-that-will-bankrupt-you-in-2026",
     description:
       "Three common marketing resolutions that quietly bankrupt businesses — and what to do instead.",
-    content: `It is that time of year again. You are writing down goals in a fresh notebook. You feel motivated. You are ready to "crush it" in 2026.
+    content: `It's that time of year again. You're writing down goals in a fresh notebook. You feel motivated. You're ready to "crush it" in 2026.
 
 Stop. Most marketing resolutions are just expensive ways to procrastinate. You don't need _more_ ideas. You need _better_ logic.
 
@@ -314,7 +319,7 @@ I see business owners making the same three mistakes every January. They chase "
 
 **The Trap:** You think volume equals success. You plan to churn out 365 reels, 365 posts, and 1,000 stories.
 
-**The Reality:** You will burn out by February 15th. The algorithm in 2026 doesn't care about _how much_ you post; it cares about _how long_ people watch. Posting mediocre content every day actually hurts your account because it trains the algorithm that your content is skippable.
+**The reality:** You'll burn out by February 15th. The algorithm in 2026 doesn't care about _how much_ you post; it cares about _how long_ people watch. Posting mediocre content every day actually hurts your account because it trains the algorithm that your content is skippable.
 
 **The Fix:** Post less. Promote more. Write 4 great posts a month. Then, use the money you were going to spend on a social media manager and put it into Performance Marketing (Ads). One great post seen by 10,000 people is worth more than 30 bad posts seen by nobody.
 
@@ -322,15 +327,15 @@ I see business owners making the same three mistakes every January. They chase "
 
 **The Trap:** You see big influencers doing it, so you think you should too.
 
-**The Reality:** You are distracting yourself from the real problem. If you can't sell your product with a simple landing page, you won't sell it with a podcast. Building an audience takes 2 years. Do you have 2 years of runway cash in the bank?
+**The reality:** You're distracting yourself from the real problem. If you can't sell your product with a simple landing page, you won't sell it with a podcast. Building an audience takes 2 years. Do you have 2 years of runway cash in the bank?
 
 **The Fix:** Fix your funnel first. Don't build a megaphone (audience) until you have a bucket that holds water (a converting offer). Until your website converts at 3%, a podcast is just a vanity project.
 
-## "I need to Rebrand."
+## "I need to rebrand."
 
 **The Trap:** Sales are low, so you blame your logo. You want to change your colors, your font, and your vibe.
 
-**The Reality:** Your logo is not the problem. Your **website structure** is the problem. Your **offer** is the problem. Nike could sell shoes with a "Comic Sans" logo because their product is good. Changing your colors is "productive procrastination." It feels like work, but it generates zero revenue.
+**The reality:** Your logo isn't the problem. Your **website structure** is the problem. Your **offer** is the problem. Nike could sell shoes with a "Comic Sans" logo because their product is good. Changing your colors is "productive procrastination." It feels like work, but it generates zero revenue.
 
 **The Fix:** Keep the logo. Change the offer. Instead of spending ₹50,000 on a designer, spend it on figuring out why people aren't clicking "Buy." Is the price too high? Is the shipping too slow? Is the promise unclear?
 
@@ -369,9 +374,9 @@ But when you look at your analytics, you see the truth: people land, look around
 
 Why? Because your website is pretty, but it's stupid.
 
-Here is the difference between a website designed for awards and a website designed for revenue.
+Here's the difference between a website designed for awards and a website designed for revenue.
 
-## The Trap: Aesthetics Over Action
+## The trap: aesthetics over action
 
 The biggest mistake businesses make is prioritizing "looking professional" over being clear.
 
@@ -383,7 +388,7 @@ When a potential customer lands on your site, they have high anxiety and low pat
 
 If your beautiful, abstract background video doesn't answer those questions immediately, they hit the "Back" button. You sacrificed clarity for coolness.
 
-## The Science: Cognitive Load
+## The science: cognitive load
 
 Every unnecessary element on your page — every sliding banner, every vague headline like "Welcome to the Future" — adds to the user's cognitive load.
 
@@ -391,7 +396,7 @@ The human brain wants to conserve energy. If your site makes them think too hard
 
 A confusing website is a rejection letter to your customers.
 
-## The Fix: The "Stupidly Simple" Framework
+## The fix: the "Stupidly Simple" framework
 
 As a web development agency, we believe a high-converting site isn't about what you add; it's about what you take away.
 
@@ -430,9 +435,9 @@ It sits there under your Instagram photo, glowing blue, begging you to click it.
 
 But if you are trying to build a business, hitting that button is one of the "stupid" marketing decisions we talk about.
 
-Here is why the "Boost" button is a trap, and what you should do instead.
+Here's why the "Boost" button is a trap, and what you should do instead.
 
-### 1. The Trap: Vanity vs. Revenue
+### 1. The trap: vanity vs. revenue
 
 When you click "Boost," Facebook's algorithm asks you one simple question (implied): _"Do you want attention?"_
 
@@ -440,9 +445,9 @@ You say yes. So, the algorithm goes out and finds people who are addicted to lik
 
 You get 500 likes. You feel good. Your vanity metric goes up. **But your bank account stays the same.**
 
-As a performance marketing agency, we don't care about likes. We care about **ROAS** (Return on Ad Spend). You cannot pay your rent with likes.
+As a performance marketing agency, we don't care about likes. We care about **ROAS** (Return on Ad Spend). You can't pay your rent with likes.
 
-### 2. The Science: Why It Fails
+### 2. The science: why it fails
 
 The "Boost" button is a stripped-down, "dummy" version of Facebook's actual advertising engine. It removes 90% of the controls.
 
@@ -450,9 +455,9 @@ The "Boost" button is a stripped-down, "dummy" version of Facebook's actual adve
 - **Limited Objectives:** You can mostly optimize for "Engagement" or "Traffic." You rarely get deep "Conversion" tracking.
 - **No Creative Testing:** You can only promote one image. You can't test 5 headlines to see which one sells best.
 
-It is like trying to fly a fighter jet with an Xbox controller. You have no real control.
+It's like trying to fly a fighter jet with an Xbox controller. You have no real control.
 
-### 3. The Fix: Ads Manager
+### 3. The fix: Ads Manager
 
 If you want to stop burning cash and start making sales, you need to graduate to **Meta Ads Manager**.
 
