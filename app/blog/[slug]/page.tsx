@@ -5,6 +5,7 @@ import { readBlogs } from "@/lib/db";
 import { isAdminSession } from "@/lib/adminAuth";
 import { formatBlogDate, readTime } from "@/lib/blog";
 import { relatedPosts, serviceForPost } from "@/lib/relatedContent";
+import { extractFaqs } from "@/lib/faq";
 import { SiteHeader } from "@/components/SiteHeader";
 import { StrategyPopup } from "@/components/StrategyPopup";
 import { BlogFooter } from "@/components/blog/BlogFooter";
@@ -132,6 +133,24 @@ export default async function BlogPostPage({
     ]
   };
 
+  /* FAQPage, emitted only when the post actually has an FAQ section. Google
+     restricted FAQ *rich results* to health and government sites in 2023, so
+     this is not a snippet play — it is for the answer engines (ChatGPT,
+     Perplexity, Gemini) that parse Q&A pairs directly when deciding what to
+     cite. Costs nothing when the section is absent. */
+  const faqs = extractFaqs(post.content);
+  const faqSchema = faqs.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer }
+        }))
+      }
+    : null;
+
   return (
     <div className="min-h-screen bg-surface-main">
       <script
@@ -142,6 +161,12 @@ export default async function BlogPostPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
       <SiteHeader />
 
       <main className="w-full">

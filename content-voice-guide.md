@@ -170,6 +170,29 @@ because anyone can invent one. Use them to close, not to carry.
 
 ---
 
+## 6b. FAQ SECTIONS EARN YOU SCHEMA FOR FREE
+
+End a post with a section headed exactly `## Frequently asked questions`, then
+put each question as a `###` heading with its answer underneath. The article page
+detects that section and emits `FAQPage` structured data automatically. Nothing
+to fill in, no admin field to remember.
+
+    ## Frequently asked questions
+
+    ### What is a good CPC for Google Ads in India?
+
+    For most non-competitive niches, Rs 15-40 per click is reasonable.
+
+Two things to know:
+
+- **Only `###` headings inside that section count.** Detection stops at the next
+  `##`, which is deliberate: it keeps a closing call to action like
+  "## Want someone to build this for you?" out of your structured data.
+- **This is not a Google rich-result play.** Google restricted FAQ rich results
+  to health and government sites in 2023. This is for the answer engines
+  (ChatGPT, Perplexity, Gemini) that read Q&A pairs directly when deciding what
+  to cite. Write the questions the way a person would actually type them.
+
 ## 7. PRE-PUBLISH CHECKLIST
 
 Run against every draft, whether a person or a pipeline produced it.
