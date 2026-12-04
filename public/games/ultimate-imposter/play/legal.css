@@ -1,0 +1,15 @@
+/* Shared look for privacy.html / terms.html (bundled in the app and usable as web pages). */
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: #150b30; color: #f4f0ff;
+  font: 15.5px/1.6 Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+main { max-width: 720px; margin: 0 auto; padding: 22px 20px 60px; }
+h1 { font-size: 28px; line-height: 1.2; margin: 6px 0 4px; color: #ff2e88; }
+h2 { font-size: 18px; margin: 28px 0 6px; color: #2de2e6; }
+.meta { color: #a79bd6; font-size: 13.5px; margin: 0 0 18px; }
+a { color: #ffd23f; }
+ul { padding-left: 22px; }
+li { margin: 4px 0; }
+.box { padding: 14px 16px; border-radius: 14px; background: #241752; box-shadow: inset 0 0 0 2px #3b2a7a; }

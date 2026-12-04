@@ -98,19 +98,24 @@ export default function UltimateImposterPage() {
             Everyone knows the secret word… except the imposter. Can you catch them before they blend in?
           </p>
           <div className="gx-btns">
+            {/* Plain <a>: /play is a static build, not a Next.js route. */}
+            <a className="gx-btn primary" href={`/${g.slug}/play`}>
+              ▶ Play now in your browser
+            </a>
             {g.onPlayStore ? (
-              <a className="gx-btn primary" href={playStoreUrl(g)} target="_blank" rel="noopener">
+              <a className="gx-btn ghost" href={playStoreUrl(g)} target="_blank" rel="noopener">
                 <PlayIcon /> Get it on Google Play
               </a>
             ) : (
               <span className="gx-btn soon" aria-disabled="true">
-                <PlayIcon /> Coming soon to Google Play
+                <PlayIcon /> Android app coming soon
               </span>
             )}
-            <a className="gx-btn ghost" href="#how-to-play">
-              How to play
-            </a>
           </div>
+          <p className="gx-note">
+            The browser version is Pass &amp; Play: one phone passed around the room. For Wi-Fi play with everyone on
+            their own phone, bonus packs and coins, get the Android app.
+          </p>
           <div className="gx-chips">
             <span>No sign-up</span>
             <span>Works offline on Wi-Fi</span>
@@ -160,8 +165,14 @@ export default function UltimateImposterPage() {
           <span className="gx-kicker">Friends on iPhone?</span>
           <h2 id="iphone">Nothing to install</h2>
           <p>
-            Host a game on your Android phone and friends scan the QR code in your lobby. The game opens right in
-            Safari or Chrome. Everyone just needs to be on the same Wi-Fi or your phone&apos;s hotspot.
+            <b>One phone for the group:</b> open{" "}
+            <a href={`/${g.slug}/play`}>games.adsofstupid.com/ultimate-imposter/play</a> in Safari or Chrome and pass
+            it around.
+          </p>
+          <p style={{ marginTop: 10 }}>
+            <b>Everyone on their own phone:</b> host a game on an Android phone and friends scan the QR code in the
+            lobby. The game opens right in their browser. Everyone just needs to be on the same Wi-Fi or the host&apos;s
+            hotspot.
           </p>
         </div>
       </section>

@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${GAMES_URL}/`, lastModified: updated, changeFrequency: "monthly", priority: 1 },
     ...OUR_GAMES.flatMap((g) => [
       { url: `${GAMES_URL}/${g.slug}`, lastModified: updated, changeFrequency: "monthly" as const, priority: 0.9 },
+      { url: `${GAMES_URL}/${g.slug}/play`, lastModified: updated, changeFrequency: "monthly" as const, priority: 0.8 },
       { url: `${GAMES_URL}/${g.slug}/privacy`, lastModified: updated, changeFrequency: "yearly" as const, priority: 0.3 },
       { url: `${GAMES_URL}/${g.slug}/terms`, lastModified: updated, changeFrequency: "yearly" as const, priority: 0.3 }
     ])

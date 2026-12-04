@@ -30,9 +30,13 @@ export default function GamesHome() {
               <h3>{g.name}</h3>
               <p>{g.tagline}</p>
             </div>
-            <span className="gx-go">Play ›</span>
+            <span className="gx-go">Open ›</span>
           </div>
         </Link>
+        <div className="gx-btns">
+          {/* Plain <a>: /play is a static build, not a Next.js route. */}
+          <a className="gx-btn primary" href={`/${g.slug}/play`}>▶ Play Ultimate Imposter in your browser</a>
+        </div>
       </section>
 
       <section id="more-games" aria-labelledby="more-games-title">

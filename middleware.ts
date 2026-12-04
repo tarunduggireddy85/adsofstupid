@@ -22,6 +22,14 @@ export function middleware(req: NextRequest) {
       return NextResponse.redirect(url, 308);
     }
     const url = req.nextUrl.clone();
+    // The browser version of a game is a static build in public/games/<slug>/play/.
+    // Files are served as they are; any other path under /play is the game's page.
+    const play = pathname.match(/^\/([a-z0-9-]+)\/play(\/.*)?$/);
+    if (play) {
+      const hasExt = /\.[a-z0-9]+$/i.test(pathname);
+      url.pathname = hasExt ? `/games${pathname}` : `/games/${play[1]}/play/index.html`;
+      return NextResponse.rewrite(url);
+    }
     url.pathname = pathname === "/" ? "/games" : `/games${pathname}`;
     return NextResponse.rewrite(url);
   }
@@ -43,5 +51,13 @@ export function middleware(req: NextRequest) {
 export const config = {
   // Pages only: skip Next internals, API routes and files with an extension,
   // except the two the games host needs its own copy of.
-  matcher: ["/((?!_next/|api/|.*\\..*).*)", "/sitemap.xml", "/robots.txt", "/games/sitemap.xml", "/games/robots.txt"]
+  matcher: [
+    "/((?!_next/|api/|.*\\..*).*)",
+    "/sitemap.xml",
+    "/robots.txt",
+    "/games/sitemap.xml",
+    "/games/robots.txt",
+    // Browser game builds (their JS, CSS and images have extensions).
+    "/:slug/play/:path*"
+  ]
 };
