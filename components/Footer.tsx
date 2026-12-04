@@ -15,6 +15,7 @@ const QUICK_LINKS: FooterLink[] = [
   { href: "/#process", label: "Our process" },
   { href: "/#why", label: "Why Ads of Stupid" },
   { href: "/#contact", label: "Contact" },
+  { href: "https://games.adsofstupid.com", label: "Games" },
   { href: "/privacy", label: "Privacy Policy" },
 ];
 
